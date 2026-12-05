@@ -33,8 +33,7 @@ export const FindMovie: React.FC = () => {
                 imgUrl:
                   movieLoaded.Poster !== 'N/A'
                     ? movieLoaded.Poster
-                    : 'https://via.placeholder.com/360x270.png' +
-                      '?text=No+Preview',
+                    : 'https://via.placeholder.com/360x270.png?text=No+Preview',
                 imdbUrl: `https://www.imdb.com/title/${movieLoaded.imdbID}`,
                 imdbId: movieLoaded.imdbID,
               });

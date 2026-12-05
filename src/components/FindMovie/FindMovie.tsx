@@ -12,6 +12,9 @@ export const FindMovie: React.FC = () => {
   const [movie, setMovie] = useState<Movie | null>(null);
   const [movies, setMovies] = useState<Movie[]>([]);
 
+  const DEFAULT_POSTER =
+  'https://via.placeholder.com/360x270.png?text=no%20preview';
+
   return (
     <>
       <form
@@ -33,7 +36,7 @@ export const FindMovie: React.FC = () => {
                 imgUrl:
                   movieLoaded.Poster !== 'N/A'
                     ? movieLoaded.Poster
-                    : 'https://via.placeholder.com/360x270.png?text=No+Preview',
+                    : DEFAULT_POSTER,
                 imdbUrl: `https://www.imdb.com/title/${movieLoaded.imdbID}`,
                 imdbId: movieLoaded.imdbID,
               });

@@ -34,7 +34,7 @@ export const FindMovie: React.FC = () => {
                   movieLoaded.Poster !== 'N/A'
                     ? movieLoaded.Poster
                     : 'https://via.placeholder.com/360x270.png' +
-                    '?text=No+Preview',
+                      '?text=No+Preview',
                 imdbUrl: `https://www.imdb.com/title/${movieLoaded.imdbID}`,
                 imdbId: movieLoaded.imdbID,
               });
@@ -108,15 +108,14 @@ export const FindMovie: React.FC = () => {
             )}
           </div>
         </div>
-      </form >
+      </form>
       {movie !== null && (
         <div className="container" data-cy="previewContainer">
           <h2 className="title">Preview</h2>
 
           <MovieCard movie={movie} />
         </div>
-      )
-      }
+      )}
       <MoviesList movies={movies} />
     </>
   );

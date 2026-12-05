@@ -13,7 +13,7 @@ export const FindMovie: React.FC = () => {
   const [movies, setMovies] = useState<Movie[]>([]);
 
   const DEFAULT_POSTER =
-  'https://via.placeholder.com/360x270.png?text=no%20preview';
+    'https://via.placeholder.com/360x270.png?text=no%20preview';
 
   return (
     <>

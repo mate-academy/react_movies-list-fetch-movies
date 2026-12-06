@@ -5,7 +5,16 @@ import { FindMovie } from './components/FindMovie';
 import { Movie } from './types/Movie';
 
 export const App = () => {
-  const [movies] = useState<Movie[]>([]);
+  const [movies, setMovies] = useState<Movie[]>([]);
+  const handleAdd = (movie: Movie) => {
+    const alreadyAdded = movies.some(item => item.imdbId === movie.imdbId);
+
+    if (alreadyAdded) {
+      return;
+    }
+
+    setMovies(currentMovies => [...currentMovies, movie]);
+  };
 
   return (
     <div className="page">
@@ -14,7 +23,7 @@ export const App = () => {
       </div>
 
       <div className="sidebar">
-        <FindMovie />
+        <FindMovie onAdd={handleAdd} />
       </div>
     </div>
   );

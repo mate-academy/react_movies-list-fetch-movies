@@ -17,11 +17,13 @@ export const FindMovie: React.FC<Props> = ({ onAdd }) => {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setLoading(true);
+    setMovie(null);
 
     getMovie(query)
       .then(result => {
         if ('Error' in result) {
           setHasError(true);
+
           return;
         }
 

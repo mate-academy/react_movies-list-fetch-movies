@@ -15,7 +15,7 @@ export const App = () => {
 
       return [...currentMovies, newMovie];
     });
-  }
+  };
 
   return (
     <div className="page">

@@ -21,7 +21,6 @@ export const FindMovie: React.FC<Props> = ({ onAddMovie }) => {
   const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
-    // setMovie(null);
 
     requestId.current += 1;
 
@@ -36,8 +35,11 @@ export const FindMovie: React.FC<Props> = ({ onAddMovie }) => {
             const movieData = {
               title: data.Title,
               description: data.Plot,
-              imgUrl: data.Poster,
-              imdbUrl: `https://www.imdb.com/title/${data.imdbID}/`,
+              imgUrl:
+                data.Poster === 'N/A'
+                  ? 'https://via.placeholder.com/360x270.png?text=no%20preview'
+                  : data.Poster,
+              imdbUrl: `https://www.imdb.com/title/${data.imdbID}`,
               imdbId: data.imdbID,
             };
 
@@ -50,16 +52,18 @@ export const FindMovie: React.FC<Props> = ({ onAddMovie }) => {
       .catch((err: Error) => {
         if (currentRequestId !== requestId.current) {
           return;
-        } else {
-          setError(err.message);
         }
+
+        setError(err.message);
       })
       .finally(() => {
         if (currentRequestId !== requestId.current) {
-          return;
-        } else {
           setIsLoading(false);
+
+          return;
         }
+
+        setIsLoading(false);
       });
   };
 

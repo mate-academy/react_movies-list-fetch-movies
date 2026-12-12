@@ -7,17 +7,13 @@ type Props = {
 };
 
 export const MovieCard: React.FC<Props> = ({ movie }) => {
-  const { title, description, imgUrl, imdbId } = movie;
-  const imdbUrl = `https://www.imdb.com/title/${imdbId}`;
-  const defaultImgUrl =
-    'https://via.placeholder.com/360x270.png?text=no%20preview';
-  const imgUrlToUse = imgUrl === 'N/A' ? defaultImgUrl : imgUrl;
+  const { title, description, imgUrl, imdbUrl } = movie;
 
   return (
     <div className="card" data-cy="movieCard">
       <div className="card-image">
         <figure className="image is-4by3">
-          <img data-cy="moviePoster" src={imgUrlToUse} alt="Film logo" />
+          <img data-cy="moviePoster" src={imgUrl} alt="Film logo" />
         </figure>
       </div>
       <div className="card-content">

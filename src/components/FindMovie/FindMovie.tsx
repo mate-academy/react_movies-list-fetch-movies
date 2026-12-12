@@ -21,6 +21,7 @@ export const FindMovie: React.FC<Props> = ({ onAddMovie }) => {
   const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
+    setError('');
 
     requestId.current += 1;
 
@@ -57,12 +58,6 @@ export const FindMovie: React.FC<Props> = ({ onAddMovie }) => {
         setError(err.message);
       })
       .finally(() => {
-        if (currentRequestId !== requestId.current) {
-          setIsLoading(false);
-
-          return;
-        }
-
         setIsLoading(false);
       });
   };
